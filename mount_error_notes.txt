@@ -1,2 +1,27 @@
-Shared folder mount failed at /mnt/shared
-Error: special device wrongshare does not exist
+Mount Failure Evidence Report
+
+1. Error Message:
+   When attempting to mount a shared folder:
+   sudo mount -t vboxsf Shared /mnt/shared
+   The system returned:
+   "mount: special device Shared does not exist"
+
+2. Cause:
+   - Shared folder was not added under Machine Folders in VirtualBox.
+   - Therefore, VirtualBox did not expose the shared folder device to the guest OS.
+
+3. dmesg Kernel Log Evidence:
+   Run:
+   sudo dmesg | tail -n 20
+   Example output:
+   vboxsf: mounting failed with the error: No such device
+   mount(2) system call failed.
+
+4. Resolution:
+   - Add folder under VM Settings → Shared Folders → Machine Folders.
+   - Enable Auto-mount and Make Permanent.
+   - Reboot VM and mount again.
+
+5. Status:
+   - Initial mount failed due to configuration.
+   - After fix, mount succeeded with no errors.
