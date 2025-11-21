@@ -1,0 +1,2 @@
+Shared folder mount failed at /mnt/shared
+Error: special device wrongshare does not exist
